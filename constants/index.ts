@@ -19,6 +19,15 @@ export const Interests = [
   { name: "Videojogos", icon: GamepadIcon },
 ];
 
+export type ProjectCoverKind = "hash" | "browser" | "found" | "phone" | "road";
+
+export type ProjectDetails = {
+  intro: string;
+  features: string[];
+  decisions: string[];
+  stack: string[];
+};
+
 export type Project = {
   title: string;
   meta: string;
@@ -29,7 +38,9 @@ export type Project = {
     label: string;
   };
   website?: string;
-  cover: "hash" | "browser" | "found" | "phone" | "road";
+  cover: ProjectCoverKind;
+  slug?: string;
+  details?: ProjectDetails;
 };
 
 export const Projects: Project[] = [
@@ -41,6 +52,41 @@ export const Projects: Project[] = [
     link: { href: "https://github.com/Carpas444/nsjobs", label: "Ver no GitHub" },
     website: "https://nsjobs.app",
     cover: "phone",
+    slug: "nsjobs",
+    details: {
+      intro:
+        "Plataforma de trabalho para nadadores-salvadores em Portugal. Liga quem precisa de nadadores-salvadores (câmaras, juntas de freguesia, concessionários de praia, hotéis, condomínios, empresas e associações) a nadadores-salvadores verificados.",
+      features: [
+        "Anúncios de trabalho anual, sazonal ou de folga, regulares ou de substituição, com filtros por distrito, concelho e freguesia.",
+        "Verificação dos nadadores-salvadores por um administrador, que compara uma selfie com a fotografia do cartão. As fotos são apagadas logo após a decisão.",
+        "Um nadador-salvador verificado carrega em «Estou interessado» e quem publicou recebe o contacto, sempre com o consentimento de quem o partilha.",
+        "Contratações confirmadas pelos dois lados e avaliações de 1 a 5, às cegas, só entre quem trabalhou junto.",
+        "Notificações na plataforma e por email, e denúncias com resposta da equipa.",
+      ],
+      decisions: [
+        "As regras vivem na base de dados: todas as regras de acesso são impostas com Row Level Security e funções PostgreSQL, testadas com pgTAP. A interface esconde o que não se pode fazer; a base de dados recusa-o.",
+        "Guardar só o necessário: as fotos dos cartões e os documentos são apagados depois da decisão, e uma limpeza diária aplica os prazos de retenção previstos no RGPD.",
+        "Telemóvel primeiro: contraste alto e alvos de toque com pelo menos 44 px, porque a plataforma é usada muitas vezes ao sol.",
+        "Autenticação segura: verificação em dois passos e entrada com Google, através de um fluxo OAuth próprio que pede apenas o email.",
+        "Qualidade e monitorização: alojada em Cloudflare Workers, com testes em Vitest e Playwright, CI no GitHub Actions e erros monitorizados com Sentry, sem dados pessoais.",
+      ],
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Zod",
+        "Cloudflare Workers",
+        "Resend",
+        "Sentry",
+        "Vitest",
+        "Playwright",
+        "pgTAP",
+        "GitHub Actions",
+      ],
+    },
   },
   {
     title: "P&AUM",
@@ -50,6 +96,31 @@ export const Projects: Project[] = [
     link: { href: "https://github.com/Carpas444/PEAUM", label: "Ver no GitHub" },
     website: "https://peaum.org",
     cover: "found",
+    slug: "peaum",
+    details: {
+      intro:
+        "Perdidos e Achados na Universidade do Minho: uma plataforma onde quem encontra um objeto o publica, para que quem o perdeu o consiga recuperar.",
+      features: [
+        "Publicação de objetos encontrados com descrição, categoria e até duas imagens.",
+        "Pesquisa por nome ou descrição e filtros por categoria.",
+        "Contacto de quem encontrou o objeto, ou indicação do sítio onde foi deixado.",
+        "Conta opcional: com sessão iniciada, o objeto fica ligado à conta e o contacto é preenchido automaticamente; sem conta, o contacto indica-se à mão.",
+        "Design responsivo, para telemóvel e computador.",
+      ],
+      decisions: [
+        "Só objetos encontrados: a plataforma não aceita publicações de objetos perdidos, para mostrar apenas achados reais e manter a lista limpa e útil.",
+        "Imagens leves: são comprimidas no browser antes do envio e guardadas no Supabase Storage, para as páginas carregarem depressa.",
+        "Código aberto: licença MIT, com contribuições bem-vindas por issues e pull requests.",
+      ],
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+      ],
+    },
   },
   {
     title: "Road Designer",
@@ -61,6 +132,33 @@ export const Projects: Project[] = [
       label: "Ver no GitHub",
     },
     cover: "road",
+    slug: "road-designer",
+    details: {
+      intro:
+        "Aplicação desktop para Windows, macOS e Linux que redesenha visualmente ruas reais sobre imagem de satélite: estradas, passeios, ciclovias, faixas, estacionamento, separadores e marcações rodoviárias. O resultado é visual, sem precisão de engenharia.",
+      features: [
+        "Estradas paramétricas: desenha-se o eixo e escolhe-se um perfil transversal, e a geometria e as marcações são geradas automaticamente.",
+        "Onde uma estrada cruza outra, a aplicação mostra o ângulo entre as duas.",
+        "Manual de utilização integrado, com pesquisa e seis exemplos passo a passo, do mais básico ao mais complexo, que se abrem prontos a usar.",
+        "Instaladores para Windows, macOS e Linux.",
+      ],
+      decisions: [
+        "Feita com Tauri: a interface é web (React, TypeScript e MapLibre) e corre também num browser, o que permite testá-la com Playwright como um utilizador real, a desenhar, clicar e arrastar.",
+        "Testes independentes da internet: os pedidos para fora são bloqueados ou servidos pelo próprio teste, e cada falha guarda uma captura de ecrã e o rasto.",
+        "Integração contínua: o GitHub Actions verifica tipos, testes e build em cada push, e gera os instaladores das três plataformas.",
+      ],
+      stack: [
+        "Tauri",
+        "React",
+        "TypeScript",
+        "MapLibre",
+        "Zustand",
+        "Vite",
+        "Vitest",
+        "Playwright",
+        "GitHub Actions",
+      ],
+    },
   },
   {
     title: "Laboratórios de Informática III",
@@ -168,6 +266,21 @@ export const OtherExperience: ExperienceItem[] = [
   },
 ];
 
+export const Education = [
+  {
+    degree: "Licenciatura em Engenharia Informática",
+    school: "Universidade do Minho",
+    period: "2023 — 2026",
+    courses: [
+      "Algoritmos e Complexidade",
+      "Sistemas Operativos",
+      "Bases de Dados",
+      "Inteligência Artificial",
+      "Interface Pessoa-Máquina",
+    ],
+  },
+];
+
 export const Skills = [
   {
     group: "Linguagens",
@@ -225,6 +338,10 @@ export const Skills = [
       "Storybook",
     ],
   },
+  {
+    group: "Línguas",
+    items: ["Português (nativo)", "Inglês (B2, certificado B1)", "Francês (A1)"],
+  },
 ];
 
 export const Socials = [
@@ -235,21 +352,35 @@ export const Socials = [
   },
 ];
 
-export const Sections = [
+type Section = {
+  id: string;
+  label: string;
+  inNav?: boolean;
+};
+
+export const Sections: Section[] = [
   { id: "sobre", label: "Sobre" },
   { id: "projetos", label: "Projetos" },
   ...(ProfessionalExperience.length > 0
     ? [{ id: "experiencia", label: "Experiência" }]
     : []),
+  { id: "educacao", label: "Educação", inNav: false },
   { id: "voluntariado", label: "Voluntariado" },
   { id: "competencias", label: "Competências" },
   { id: "contacto", label: "Contacto" },
 ];
 
-export const NavLinks = Sections.map(({ id, label }) => ({
-  label,
-  href: `#${id}`,
-}));
+export const NavLinks = Sections.filter(({ inNav }) => inNav !== false).map(
+  ({ id, label }) => ({
+    label,
+    href: `/#${id}`,
+  }),
+);
+
+export const ProjectPages = Projects.filter(
+  (project): project is Project & { slug: string; details: ProjectDetails } =>
+    Boolean(project.slug && project.details),
+);
 
 export function sectionNumber(id: string) {
   const position = Sections.findIndex((section) => section.id === id) + 1;
