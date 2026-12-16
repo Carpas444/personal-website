@@ -4,6 +4,10 @@ export default function Hero() {
   return (
     <section className="mx-auto max-w-page px-5 pb-[72px] pt-6 sm:px-8 md:pt-10 lg:px-12 lg:pt-12">
       <div className="flex flex-col gap-7">
+        <p className="flex w-fit items-center gap-2.5 rounded-full border border-rim px-3.5 py-1.5 text-sm text-soft">
+          <span className="h-2 w-2 rounded-full bg-accent" />
+          Full Stack Developer na Frejen Wise Solutions
+        </p>
         <h1 className="font-display text-[clamp(40px,5vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em]">
           Olá, sou o Afonso.
           <br />

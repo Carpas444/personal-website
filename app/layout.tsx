@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Afonso Carpinteiro",
   description:
-    "Estudante de Engenharia Informática na Universidade do Minho. Projetos, experiência e contactos.",
+    "Full Stack Developer na Frejen Wise Solutions e licenciado em Engenharia Informática pela Universidade do Minho. Projetos, experiência e contactos.",
 };
 
 export default function RootLayout({
