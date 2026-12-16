@@ -29,7 +29,7 @@ export type Project = {
     label: string;
   };
   website?: string;
-  cover: "hash" | "browser" | "found" | "phone";
+  cover: "hash" | "browser" | "found" | "phone" | "road";
 };
 
 export const Projects: Project[] = [
@@ -50,6 +50,13 @@ export const Projects: Project[] = [
     link: { href: "https://github.com/Carpas444/PEAUM", label: "Ver no GitHub" },
     website: "https://peaum.org",
     cover: "found",
+  },
+  {
+    title: "Road Designer",
+    meta: "Pessoal · Aplicação desktop",
+    text: "Aplicação para Windows, macOS e Linux que redesenha ruas reais sobre imagem de satélite. Desenha-se o eixo da estrada, escolhe-se o perfil, e as faixas, os passeios e as marcações são gerados automaticamente. Tem testes automáticos e instaladores gerados na CI.",
+    tags: ["Tauri", "React", "TypeScript", "MapLibre", "Vitest", "Playwright"],
+    cover: "road",
   },
   {
     title: "Laboratórios de Informática III",
@@ -108,6 +115,15 @@ export const ProfessionalExperience: ExperienceItem[] = [
 
 export const OtherExperience: ExperienceItem[] = [
   {
+    start: "2026-07",
+    end: "2026-08",
+    role: "Voluntário · Verão com a Pequenada",
+    organization: "Juventude Braga, programa Voluntaria-te",
+    description:
+      "Voluntário na edição de verão de 2026 do Verão com a Pequenada, no âmbito do programa Voluntaria-te da Juventude Braga.",
+    type: "Voluntariado",
+  },
+  {
     start: "2025-10",
     end: "2026-04",
     role: "Apoios e Patrocínios · ENEI 2026",
@@ -151,13 +167,26 @@ export const OtherExperience: ExperienceItem[] = [
 export const Skills = [
   {
     group: "Linguagens",
-    items: ["C", "Python", "JavaScript", "TypeScript", "SQL", "HTML", "CSS"],
+    items: [
+      "C",
+      "C#",
+      "Java",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "HTML",
+      "CSS",
+      "Haskell",
+      "Prolog",
+    ],
   },
   {
     group: "Frontend",
     items: [
       "React",
       "Next.js",
+      "Vue.js",
       "Tailwind CSS",
       "shadcn/ui",
       "Material UI",
@@ -170,6 +199,7 @@ export const Skills = [
     items: [
       "Node.js",
       "Express",
+      "REST APIs",
       "Supabase",
       "PostgreSQL",
       "SQL Server",
@@ -183,6 +213,8 @@ export const Skills = [
     items: [
       "Git",
       "GitHub Actions",
+      "Docker",
+      "Linux",
       "pnpm",
       "Cloudflare Workers",
       "Sentry",
