@@ -1,8 +1,8 @@
 import {
   CodeIcon,
   GamepadIcon,
-  NetworkIcon,
   ShieldIcon,
+  SparklesIcon,
 } from "@/components/Icons";
 
 export const CvFile = {
@@ -14,7 +14,7 @@ export const GithubProfile = "https://github.com/Carpas444";
 
 export const Interests = [
   { name: "Front-end", icon: CodeIcon },
-  { name: "Redes informáticas", icon: NetworkIcon },
+  { name: "Inteligência Artificial", icon: SparklesIcon },
   { name: "Cibersegurança", icon: ShieldIcon },
   { name: "Videojogos", icon: GamepadIcon },
 ];
@@ -35,7 +35,7 @@ export type Project = {
 export const Projects: Project[] = [
   {
     title: "nsjobs",
-    meta: "Pessoal · Next.js + Supabase",
+    meta: "Open source · Next.js + Supabase",
     text: "Plataforma de trabalho para nadadores-salvadores em Portugal, que liga câmaras, praias, piscinas e hotéis a nadadores-salvadores verificados. Tem anúncios por concelho, contratações e avaliações nos dois sentidos, com as regras de acesso impostas na própria base de dados.",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Cloudflare Workers"],
     link: { href: "https://github.com/Carpas444/nsjobs", label: "Ver no GitHub" },
@@ -56,6 +56,10 @@ export const Projects: Project[] = [
     meta: "Pessoal · Aplicação desktop",
     text: "Aplicação para Windows, macOS e Linux que redesenha ruas reais sobre imagem de satélite. Desenha-se o eixo da estrada, escolhe-se o perfil, e as faixas, os passeios e as marcações são gerados automaticamente. Tem testes automáticos e instaladores gerados na CI.",
     tags: ["Tauri", "React", "TypeScript", "MapLibre", "Vitest", "Playwright"],
+    link: {
+      href: "https://github.com/Carpas444/Road-Designer",
+      label: "Ver no GitHub",
+    },
     cover: "road",
   },
   {
