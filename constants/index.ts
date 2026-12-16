@@ -6,8 +6,8 @@ import {
 } from "@/components/Icons";
 
 export const CvFile = {
-  href: "/myCV.pdf",
-  downloadName: "AfonsoCarpinteiro_CV.pdf",
+  href: "/Afonso%20Carpinteiro.pdf",
+  downloadName: "Afonso Carpinteiro.pdf",
 };
 
 export const GithubProfile = "https://github.com/Carpas444";
