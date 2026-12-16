@@ -2,21 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    overflow: hidden;
+html {
+  scroll-behavior: smooth;
 }
 
-.flip-card-inner {
-    transition: transform 0.6s;
-    transform-style: preserve-3d;
-  }
-  
-  .flip-card-front,
-  .flip-card-back {
-    position: absolute;
-    backface-visibility: hidden;
-  }
-  
-  .flip-card-back {
-    transform: rotateY(180deg);
-  }
+body {
+  line-height: 1.6;
+}
+
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+::selection {
+  background: #7c93ff;
+  color: #0c0e13;
+}
