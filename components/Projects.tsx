@@ -144,11 +144,38 @@ function PhoneCover() {
   );
 }
 
+function RoadCover() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative aspect-[16/10] overflow-hidden border-b border-line bg-well"
+    >
+      <div className="absolute -inset-x-[15%] top-1/2 flex h-[46%] -translate-y-1/2 -rotate-[10deg] flex-col">
+        <span className="h-[16%] bg-chip" />
+        <div className="relative flex-1 bg-[#1A1D25]">
+          <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-faint" />
+          <div className="absolute inset-x-[24%] top-1/2 flex -translate-y-1/2 justify-between">
+            {[0, 1, 2].map((node) => (
+              <span
+                key={node}
+                className="h-2.5 w-2.5 rounded-full border-2 border-accent bg-ink"
+              />
+            ))}
+          </div>
+        </div>
+        <span className="h-[14%] bg-accent/40" />
+        <span className="h-[16%] bg-chip" />
+      </div>
+    </div>
+  );
+}
+
 const covers: Record<Project["cover"], () => React.JSX.Element> = {
   hash: HashCover,
   browser: BrowserCover,
   found: FoundCover,
   phone: PhoneCover,
+  road: RoadCover,
 };
 
 function ProjectCard({ project }: { project: Project }) {

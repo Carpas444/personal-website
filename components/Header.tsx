@@ -20,7 +20,7 @@ export default function Header() {
           <a
             key={link.href}
             href={link.href}
-            className="rounded-full px-3.5 py-2.5 text-[15px] text-muted transition-colors hover:text-paper"
+            className="rounded-full px-3 py-2.5 text-[15px] text-muted transition-colors hover:text-paper"
           >
             {link.label}
           </a>
